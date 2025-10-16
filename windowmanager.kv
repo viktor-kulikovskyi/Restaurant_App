@@ -1,0 +1,140 @@
+WindowManager:
+    MainWindow:
+    EnterWindow:
+    TableWindow:
+    ViewTableWindow:
+    OrderWindow:
+    ChangeOrder:
+    PopupWindow:
+
+<Button>:
+    font_size: 25
+    color: 0.8, 0.2, 0.2, 1
+    size_hint: 0.4, 0.15
+    background_normal: ""  
+    background_color: 1, 1, 1, 0 
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 0.8) if self.state == "normal" else (1, 1, 1, 0.6)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [20] 
+
+<MainWindow>:
+    name: "main"
+    
+    Label:
+        text: "Mit liebe aus Schytomyr"
+        font_size: 40
+        pos_hint: {"top": 1}
+        size_hint: 1, 0.1
+        canvas.before:
+            Color:
+                rgba: 0.8, 0.2, 0.2, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    Button:
+        text: "place an order"
+        pos_hint: {"x": 0.3, "y": 0.5}  
+        on_release: app.root.current = "enter"
+
+    Button:
+        text: "view order"
+        pos_hint: {"x": 0.3, "y": 0.3}  
+        on_release: app.root.current = "view_table"
+
+    Button:
+        text: "exit"
+        pos_hint: {"x": 0.3, "y": 0.1}
+        on_press: app.stop()
+
+
+<EnterWindow>:
+    name: "enter"
+
+    Button:
+        text: "go back"
+        pos_hint: {"x": 0.3, "y": 0.1}  
+        on_release:
+            root.manager.transition.direction = "left"
+            app.root.current = "main"
+
+
+<TableWindow>:
+    name: "table"
+
+    Button:
+        text: "go back"
+        pos_hint: {"x": 0.05, "y":0.05}
+        on_release:
+            root.manager.transition.direction = "left"
+            app.root.current = "enter"
+    Button:
+        text: "done"
+        pos_hint: {"x": 0.5, "y":0.05}
+        on_release:
+            app.root.current = "main"
+
+<ViewTableWindow>:
+    name: "view_table"
+
+    Button:
+        text: "go back"
+        pos_hint: {"x": 0.3, "y": 0.1}
+        on_release: app.root.current = "main"
+
+<OrderWindow>:
+    name: "order"
+
+    Button:
+        text: "view order"
+        pos_hint: {"x": 0.3, "y": 0.6}
+        on_release:
+            root.show_order()
+            app.root.current = "change"
+
+    Button:
+        text: "check"
+        pos_hint: {"x": 0.3, "y": 0.4}
+        on_press:
+            root.check()
+            root.popup_bill()
+
+    Button:
+        text: "go back"
+        pos_hint: {"x": 0.3, "y": 0.2}
+        on_release: app.root.current = "view_table"
+
+<ChangeOrder>:
+    name: "change"
+
+    Label:
+        text: 'Klick to remove (first "update")'
+        font_size: 40
+        pos_hint: {"top": 1}
+        size_hint: 1, 0.1
+        canvas.before:
+            Color:
+                rgba: 0.8, 0.2, 0.2, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    Button:
+        text: "done"
+        pos_hint: {"x": 0.55, "y": 0.1}
+        on_release: app.root.current = "order"
+
+    Button:
+        text: "update"
+        pos_hint: {"x": 0.05, "y": 0.1}
+        on_press: root.add_button()
+
+<PopupWindow>:
+    name: "popup"
+    Button:
+        text: "OK"
+        pos_hint: {"x": 0.3, "y": 0.05}
